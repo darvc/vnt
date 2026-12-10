@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusKit | Supervivencia universitaria y apuntes estéticos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,800;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= BIENVENIDA / REGISTRO ================= -->
+<div class="onboard-overlay hidden" id="onboardOverlay">
+  <div class="onboard">
+    <div class="onboard__logo"><div class="logo-badge">C</div> CampusKit</div>
+    <h2>Bienvenido a CampusKit</h2>
+    <p class="lead">El mercado de supervivencia de tu campus. ¿Cómo lo vas a usar?</p>
+
+    <div class="role-row">
+      <button class="role-card active" id="roleBuyer" type="button">
+        <div class="emoji">🎒</div>
+        <b>Quiero conseguir cosas</b>
+        <span>Alquilar, comprar usado o apuntes</span>
+      </button>
+      <button class="role-card" id="roleSeller" type="button">
+        <div class="emoji">💡</div>
+        <b>Quiero ofrecer cosas</b>
+        <span>Alquilar lo mío o vender apuntes</span>
+      </button>
+    </div>
+
+    <form class="onboard-form" id="onboardForm">
+      <div class="field">
+        <label for="userName">Nombre</label>
+        <input type="text" id="userName" placeholder="Ej. María Quispe" required>
+      </div>
+      <div class="field">
+        <label for="userEmail">Correo electrónico</label>
+        <input type="email" id="userEmail" placeholder="tucorreo@gmail.com" required>
+      </div>
+      <div class="field">
+        <label for="userCareer">Carrera o grado</label>
+        <input type="text" id="userCareer" placeholder="Ej. Ingeniería Civil · 3er ciclo">
+      </div>
+      <button type="submit" class="btn btn-orange btn-block">Entrar al campus</button>
+    </form>
+    <button class="onboard__skip" id="onboardSkip" type="button">Explorar sin registrarme</button>
+  </div>
+</div>
+
+<!-- ================= BARRA SUPERIOR ================= -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a class="logo" href="#/inicio"><div class="logo-badge">C</div> CampusKit</a>
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="searchInput" type="text" placeholder="Buscar calculadora, bata, flashcards, Notion..." autocomplete="off">
+      <div class="search-suggest" id="searchSuggest"></div>
+    </div>
+    <div class="nav__actions">
+      <div class="points-chip" title="Puntos Campus">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 2 12l10 10 10-10L12 2Z" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span id="navPoints">0</span> pts
+      </div>
+      <a class="icon-btn" href="#/cuenta" aria-label="Mi cuenta">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c1.5-4 5-5.5 7.5-5.5s6 1.5 7.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </a>
+      <button class="icon-btn" id="cartBtn" aria-label="Ver carrito">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 12.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="app">
+
+  <!-- ================= PANTALLA: INICIO ================= -->
+  <section class="view" data-view="inicio">
+    <header class="hero">
+      <div class="hero__inner">
+        <div>
+          <div class="eyebrow">Hecho por y para estudiantes</div>
+          <h1>Sobrevive al ciclo<br>sin gastar de más.</h1>
+          <p>Alquila por días lo que solo usarás unas pocas veces, compra usado a otros estudiantes y consigue apuntes ilustrados de las materias más difíciles. Todo dentro de tu campus.</p>
+          <div class="hero__ctas">
+            <a class="btn btn-orange" href="#/alquiler">Alquilar ahora</a>
+            <a class="btn btn-green-line" href="#/apuntes">Ver apuntes</a>
+          </div>
+          <div class="hero__stats">
+            <div><b id="statItems">0</b><span>artículos para alquilar</span></div>
+            <div><b id="statNotes">0</b><span>apuntes y guías</span></div>
+            <div><b>S/ 1</b><span>= 10 Puntos Campus</span></div>
+          </div>
+        </div>
+        <div class="phone-mock">
+          <div class="phone-mock__notch"></div>
+          <div class="phone-mock__screen">
+            <div class="phone-mock__nav"><div class="logo-badge logo-badge--sm">C</div> CampusKit</div>
+            <div class="phone-mock__item">
+              <div class="emoji">🧮</div>
+              <b>Calculadora científica</b>
+              <span>S/ 2.50 por día · Pabellón A</span>
+            </div>
+            <div class="phone-mock__item phone-mock__item--alt">
+              <div class="emoji">🃏</div>
+              <b>Flashcards de Anatomía</b>
+              <span>PDF listo para imprimir</span>
+            </div>
+            <div class="phone-mock__pts">
+              <div><b id="mockPoints">0</b><span>Puntos Campus</span></div>
+              <span class="coin">🪙</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="wrap">
+      <div class="split">
+        <a href="#/alquiler" class="big-card big-card--green">
+          <div class="big-card__emoji">🎒</div>
+          <h2>Supervivencia Universitaria</h2>
+          <p>Alquiler y reventa entre estudiantes: no compres nuevo lo que vas a usar dos veces.</p>
+          <div class="chips"><span>🧮 Calculadoras</span><span>🥼 Batas</span><span>📽️ Proyectores</span><span>📚 Libros</span><span>👔 Trajes</span></div>
+          <span class="big-card__go">Entrar →</span>
+        </a>
+        <a href="#/apuntes" class="big-card big-card--orange">
+          <div class="big-card__emoji">🎨</div>
+          <h2>Apuntes Estéticos</h2>
+          <p>Banco de resúmenes ilustrados, mapas mentales, plantillas de Notion y flashcards.</p>
+          <div class="chips"><span>📝 Resúmenes</span><span>🧠 Mapas mentales</span><span>🗂️ Notion</span><span>🃏 Flashcards</span></div>
+          <span class="big-card__go">Entrar →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2 class="sec-title">Cómo funciona</h2>
+      <div class="how">
+        <div class="how__step"><div class="how__num">1</div><div><h3>Elige y reserva</h3><p>Alquila por días, compra usado o agrega apuntes digitales a tu carrito.</p></div></div>
+        <div class="how__step"><div class="how__num">2</div><div><h3>El encargado te contacta</h3><p>Cada sección tiene un encargado que recibe tu pedido por correo y coordina la entrega en el campus.</p></div></div>
+        <div class="how__step"><div class="how__num">3</div><div><h3>Devuelve y gana puntos</h3><p>Recuperas tu garantía al devolver y ganas 1 punto por cada sol. 10 puntos = S/ 1 de descuento.</p></div></div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2 class="sec-title">Lo más pedido esta semana</h2>
+      <div class="grid" id="featuredGrid"></div>
+    </section>
+
+    <section class="wrap">
+      <h2 class="sec-title">Encargados</h2>
+      <p class="sub">Cada sección está vinculada al correo de su encargado: ahí llegan los pedidos y las nuevas publicaciones.</p>
+      <div class="team-row" id="teamRow"></div>
+    </section>
+
+    <section class="wrap">
+      <div class="cta-banner">
+        <div>
+          <h3>¿Tienes algo que solo usaste una vez?</h3>
+          <p>Publica tu calculadora, tu bata o tus apuntes y gana dinero con lo que ya no usas.</p>
+        </div>
+        <a class="btn btn-orange" href="#/publicar">Publicar ahora</a>
+      </div>
+    </section>
+  </section>
+
+  <!-- ================= PANTALLA: ALQUILER Y REVENTA ================= -->
+  <section class="view" data-view="alquiler">
+    <div class="wrap page-head">
+      <a class="back" href="#/inicio">← Inicio</a>
+      <h1>Supervivencia Universitaria</h1>
+      <p class="sub">Alquila por días lo que solo usarás unas pocas veces, o compra usado a otro estudiante.</p>
+    </div>
+    <div class="wrap">
+      <div class="segmented" id="seg-alquiler">
+        <button data-mode="todos" class="active">Todo</button>
+        <button data-mode="alquiler">Alquilar</button>
+        <button data-mode="venta">Comprar usado</button>
+      </div>
+      <div class="pills" id="pills-alquiler"></div>
+      <div class="toolbar">
+        <div class="result-count" id="count-alquiler"></div>
+        <div class="toolbar__right">
+          <button class="fav-toggle" id="fav-alquiler" data-fav-sec="alquiler">♡ Favoritos</button>
+          <select id="sort-alquiler" data-sort-sec="alquiler" aria-label="Ordenar">
+            <option value="relevancia">Relevancia</option>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="descuento">Mayor descuento</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid" id="grid-alquiler"></div>
+    </div>
+  </section>
+
+  <!-- ================= PANTALLA: APUNTES ESTÉTICOS ================= -->
+  <section class="view" data-view="apuntes">
+    <div class="wrap page-head">
+      <a class="back" href="#/inicio">← Inicio</a>
+      <h1>Apuntes Estéticos</h1>
+      <p class="sub">Resúmenes ilustrados, mapas mentales, plantillas de Notion y flashcards hechos por estudiantes.</p>
+    </div>
+    <div class="wrap">
+      <div class="pills" id="pills-apuntes"></div>
+      <div class="toolbar">
+        <div class="result-count" id="count-apuntes"></div>
+        <div class="toolbar__right">
+          <button class="fav-toggle" id="fav-apuntes" data-fav-sec="apuntes">♡ Favoritos</button>
+          <select id="sort-apuntes" data-sort-sec="apuntes" aria-label="Ordenar">
+            <option value="relevancia">Relevancia</option>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="descuento">Mayor descuento</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid" id="grid-apuntes"></div>
+      <div class="cta-banner cta-banner--soft">
+        <div>
+          <h3>¿Tus apuntes son bonitos?</h3>
+          <p>Véndelos o intercámbialos. Rouss revisa cada material antes de publicarlo.</p>
+        </div>
+        <a class="btn btn-orange" href="#/publicar/digital">Subir mis apuntes</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PANTALLA: DETALLE DE PRODUCTO ================= -->
+  <section class="view" data-view="producto">
+    <div class="wrap" id="productDetail"></div>
+  </section>
+
+  <!-- ================= PANTALLA: PUBLICAR ================= -->
+  <section class="view" data-view="publicar">
+    <div class="wrap page-head">
+      <a class="back" href="#/inicio">← Inicio</a>
+      <h1>Publicar en CampusKit</h1>
+      <p class="sub">Tu publicación le llega por correo al encargado de la sección para que la revise.</p>
+    </div>
+    <div class="wrap">
+      <form class="panel form-grid" id="publishForm">
+        <div class="field">
+          <label for="pubType">¿Qué quieres hacer?</label>
+          <select id="pubType">
+            <option value="alquiler">Alquilar un artículo</option>
+            <option value="venta">Vender algo usado</option>
+            <option value="digital">Vender apuntes digitales</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pubCat">Categoría</label>
+          <select id="pubCat"></select>
+        </div>
+        <div class="field field--full">
+          <label for="pubTitle">Título</label>
+          <input type="text" id="pubTitle" placeholder="Ej. Calculadora Casio fx-570" required maxlength="70">
+        </div>
+        <div class="field">
+          <label for="pubPrice" id="pubPriceLabel">Precio por día (S/)</label>
+          <input type="number" id="pubPrice" min="0.5" step="0.1" placeholder="2.50" required>
+        </div>
+        <div class="field" id="pubDepositWrap">
+          <label for="pubDeposit">Garantía reembolsable (S/)</label>
+          <input type="number" id="pubDeposit" min="0" step="1" placeholder="30">
+        </div>
+        <div class="field field--full">
+          <label for="pubCond" id="pubCondLabel">Estado del artículo</label>
+          <input type="text" id="pubCond" placeholder="Ej. Como nuevo, poco uso" maxlength="60">
+        </div>
+        <div class="field field--full">
+          <label for="pubDesc">Descripción</label>
+          <textarea id="pubDesc" rows="3" placeholder="Cuenta qué incluye, para qué curso sirve, etc." maxlength="300"></textarea>
+        </div>
+        <div class="field">
+          <label for="pubName">Tu nombre</label>
+          <input type="text" id="pubName" required>
+        </div>
+        <div class="field">
+          <label for="pubEmail">Tu correo</label>
+          <input type="email" id="pubEmail" required>
+        </div>
+        <div class="field field--full">
+          <label for="pubPhone">WhatsApp (opcional)</label>
+          <input type="tel" id="pubPhone" placeholder="9XX XXX XXX">
+        </div>
+        <div class="field--full enc-hint" id="pubEnc"></div>
+        <button type="submit" class="btn btn-orange btn-block field--full" id="pubSubmit">Enviar publicación</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= PANTALLA: PAGO ================= -->
+  <section class="view" data-view="pago">
+    <div class="wrap page-head">
+      <a class="back" href="javascript:history.back()">← Volver</a>
+      <h1>Finalizar pedido</h1>
+      <p class="sub">Confirma tus datos. El encargado de cada sección recibirá tu pedido por correo.</p>
+    </div>
+    <div class="wrap checkout">
+      <form class="panel" id="checkoutForm">
+        <h3>Tus datos</h3>
+        <div class="form-grid">
+          <div class="field"><label for="coName">Nombre</label><input type="text" id="coName" required></div>
+          <div class="field"><label for="coEmail">Correo</label><input type="email" id="coEmail" required></div>
+          <div class="field field--full"><label for="coCareer">Carrera o grado</label><input type="text" id="coCareer" placeholder="Ej. Medicina · 2do ciclo"></div>
+        </div>
+
+        <div id="coPickupWrap">
+          <h3>Punto de entrega en el campus</h3>
+          <select id="coPickup" class="full-select">
+            <option value="biblioteca">Biblioteca central</option>
+            <option value="pabellon">Pabellón A · Hall principal</option>
+            <option value="cafeteria">Cafetería universitaria</option>
+          </select>
+        </div>
+
+        <h3>Método de pago</h3>
+        <div class="pay-options">
+          <label class="pay-option"><input type="radio" name="coPay" value="recojo" checked><span><b>Pagar al recoger</b><small>Efectivo o Yape al encargado</small></span></label>
+          <label class="pay-option"><input type="radio" name="coPay" value="tarjeta"><span><b>Tarjeta (demo)</b><small>Simulación, no se cobra nada</small></span></label>
+        </div>
+
+        <div id="cardFields" class="form-grid card-fields">
+          <div class="field field--full"><label for="coCard">Número de tarjeta</label><input type="text" id="coCard" placeholder="4242 4242 4242 4242" maxlength="19" inputmode="numeric"></div>
+          <div class="field"><label for="coExp">Vencimiento</label><input type="text" id="coExp" placeholder="MM/AA" maxlength="5" inputmode="numeric"></div>
+          <div class="field"><label for="coCvv">CVV</label><input type="text" id="coCvv" placeholder="123" maxlength="3" inputmode="numeric"></div>
+          <p class="note field--full">🔒 Pago simulado: no se procesa ni se guarda ningún dato de tarjeta.</p>
+        </div>
+
+        <button type="submit" class="btn btn-orange btn-block" id="coSubmit">Confirmar pedido</button>
+      </form>
+      <aside class="panel" id="coSummary"></aside>
+    </div>
+  </section>
+
+  <!-- ================= PANTALLA: PEDIDO CONFIRMADO ================= -->
+  <section class="view" data-view="exito">
+    <div class="wrap">
+      <div class="panel success" id="successBox"></div>
+    </div>
+  </section>
+
+  <!-- ================= PANTALLA: MIS PEDIDOS ================= -->
+  <section class="view" data-view="pedidos">
+    <div class="wrap page-head">
+      <a class="back" href="#/inicio">← Inicio</a>
+      <h1>Mis pedidos</h1>
+      <p class="sub">Historial de alquileres, compras y apuntes.</p>
+    </div>
+    <div class="wrap" id="ordersList"></div>
+  </section>
+
+  <!-- ================= PANTALLA: CUENTA ================= -->
+  <section class="view" data-view="cuenta">
+    <div class="wrap page-head">
+      <a class="back" href="#/inicio">← Inicio</a>
+      <h1>Mi cuenta</h1>
+    </div>
+    <div class="wrap" id="accountBox"></div>
+  </section>
+
+</main>
+
+<footer>
+  <b>CampusKit</b> · Supervivencia universitaria y apuntes estéticos — demo, precios referenciales en soles (S/).
+</footer>
+
+<!-- ================= CARRITO (panel lateral) ================= -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer__header">
+    <h2>Tu carrito</h2>
+    <button class="close-btn" id="closeDrawer" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="points-box" id="pointsBox">
+    <div class="points-box__row"><span>Usar Puntos Campus</span><span id="redeemLabel">0 pts</span></div>
+    <input type="range" id="redeemSlider" min="0" max="0" step="10" value="0">
+    <div class="points-box__hint" id="pointsHint"></div>
+  </div>
+  <div class="cart-summary">
+    <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal">S/ 0.00</span></div>
+    <div class="summary-row" id="depositRow"><span>Garantía (se devuelve)</span><span id="sumDeposit">S/ 0.00</span></div>
+    <div class="summary-row discount"><span>Descuento por puntos</span><span id="sumDiscount">- S/ 0.00</span></div>
+    <div class="summary-row total"><span>Total</span><span id="sumTotal">S/ 0.00</span></div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>Ir a pagar</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span id="toastText"></span>
+</div>
+
+<!-- ================= MENÚ INFERIOR ================= -->
+<nav class="bottom-nav">
+  <a href="#/inicio" data-nav="inicio">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10v9.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Inicio
+  </a>
+  <a href="#/alquiler" data-nav="alquiler">
+    <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="7" width="16" height="13" rx="2.5" stroke-width="1.8"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7" stroke-width="1.8"/></svg>
+    Alquilar
+  </a>
+  <a href="#/apuntes" data-nav="apuntes">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M6 3h9l4 4v14H6z" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12h7M9 16h5" stroke-width="1.8" stroke-linecap="round"/></svg>
+    Apuntes
+  </a>
+  <a href="#/pedidos" data-nav="pedidos">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9h6M9 13h6" stroke-width="1.8" stroke-linecap="round"/></svg>
+    Pedidos
+  </a>
+  <a href="#/cuenta" data-nav="cuenta">
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" stroke-width="1.8"/><path d="M4.5 20c1.5-4 5-5.5 7.5-5.5s6 1.5 7.5 5.5" stroke-width="1.8" stroke-linecap="round"/></svg>
+    Cuenta
+  </a>
+</nav>
+
+<!-- EmailJS primero, después tu script -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
